@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data: never commit raw files
+data/*
+!data/README.md
+*.zip
+*.parquet
+
+# Generated outputs (keep the folder, not the files)
+outputs/*
+!outputs/.gitkeep
+
+# Secrets and local settings
+.env
+*.json.key
+service-account*.json
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
