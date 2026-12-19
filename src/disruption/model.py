@@ -40,8 +40,13 @@ def build_pipeline() -> Pipeline:
     )
     clf = HistGradientBoostingClassifier(
         categorical_features=list(range(len(CATEGORICAL_FEATURES))),
-        max_iter=200,
-        learning_rate=0.08,
+        max_iter=300,
+        learning_rate=0.05,
+        min_samples_leaf=50,
+        l2_regularization=1.0,
+        early_stopping=True,  # stops adding trees when a validation split stops improving
+        validation_fraction=0.1,
+        n_iter_no_change=15,
         random_state=RANDOM_STATE,
     )
     return Pipeline([("pre", pre), ("clf", clf)])
